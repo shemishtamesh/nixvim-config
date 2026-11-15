@@ -19,6 +19,7 @@
         { desc = "List breakpoints"; }
     ))
     (utils.map "n" "<leader>db" "<cmd>lua require('dap').toggle_breakpoint()<cr>" { desc = "Toggle breakpoint"; })
+    (utils.map "n" "<leader>dB" "<cmd>lua require('dap').set_breakpoint(vim.fn.input('Condition: '))<cr>" { desc = "Conditional breakpoint"; })
     (utils.map "n" "<leader>dc" "<cmd>lua require('dap').continue()<cr>" { desc = "Continue debugger"; })
     (utils.map "n" "<leader>ds" "<cmd>lua require('dap').run_to_cursor()<cr>" { desc = "Run to cursor"; })
     (utils.map "n" "<leader>di" "<cmd>lua require('dap').step_into()<cr>" { desc = "Step into"; })
