@@ -4,10 +4,10 @@
     enable = true;
     settings.dap.configuration = {
       name = "Rust debug client";
-      type = "codelldb";
+      type = "lldb";
       request = "launch";
       stopOnEntry = false;
-      sourceLanguages = [ "rust" ];
+      console = "integratedTerminal";
       # ignore terminal resize signal
       preRunCommands = [ "process handle SIGWINCH -s false -n false -p true" ];
     };
