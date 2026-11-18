@@ -6,7 +6,13 @@
       opts.completion_provider = "cmp";
       display = {
         action_palette.provider = "telescope";
-        chat.start_in_insert_mode = true;
+        chat = {
+          start_in_insert_mode = true;
+          input = {
+            layout = "split";
+            height = 8;
+          };
+        };
       };
       interactions =
         lib.genAttrs [ "chat" "background" "cmd" ] (_: {
@@ -16,12 +22,17 @@
           };
         })
         // {
-          inline = {
-            adapter = {
-              name = "ollama";
-              model = "qwen2.5-coder:7b";
+          chat.keymaps = {
+            scroll_chat_down.modes = {
+              n = "<M-J>";
+              i = "<M-J>";
+            };
+            scroll_chat_up.modes = {
+              n = "<M-K>";
+              i = "<M-K>";
             };
           };
+          inline.adapter = "pi_acp";
           cli = {
             agent = "pi";
             agents.pi.cmd = "pi";

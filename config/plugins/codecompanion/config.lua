@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
 
 -- mark lines that a companion is working on
 local codecompanion_extmarks_default_opts = {
-  unique_line_sign_text = "",
+  unique_line_sign_text = "󰚩",
   first_line_sign_text = "┌",
   last_line_sign_text = "└",
   extmark = {
@@ -69,21 +69,29 @@ end
 --- @param opts table
 local function codecompanion_extmarks_create_autocmds(opts)
   vim.api.nvim_create_autocmd({ "User" }, {
-    pattern = { "CodeCompanionRequest*" },
+    pattern = { "CodeCompanionInlineStarted", "CodeCompanionInlineFinished" },
     callback = function(event)
       local data = event.data or {}
-      local context = data.buffer_context or {}
-
-      if vim.tbl_isempty(context) and data.interaction ~= "inline" then
+      if not data.id or not data.bufnr or not vim.api.nvim_buf_is_valid(data.bufnr) then
         return
       end
 
       local ns_id = vim.api.nvim_create_namespace("CodeCompanionInline_" .. data.id)
 
-      if event.match:find("Started") then
-        codecompanion_extmarks_create_extmarks(opts, data, ns_id)
-      elseif event.match:find("Finished") then
-        vim.api.nvim_buf_clear_namespace(context.bufnr, ns_id, 0, -1)
+      if event.match == "CodeCompanionInlineStarted" then
+        local range = data.range and data.range.editable
+        if not range or not range.first or not range.last then
+          return
+        end
+        codecompanion_extmarks_create_extmarks(opts, {
+          buffer_context = {
+            bufnr = data.bufnr,
+            start_line = range.first,
+            end_line = range.last,
+          },
+        }, ns_id)
+      elseif event.match == "CodeCompanionInlineFinished" then
+        vim.api.nvim_buf_clear_namespace(data.bufnr, ns_id, 0, -1)
       end
     end,
   })
