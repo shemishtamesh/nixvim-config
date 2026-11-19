@@ -15,23 +15,20 @@
         };
       };
       interactions =
-        lib.genAttrs [ "chat" "background" "cmd" ] (_: {
+        lib.genAttrs [ "background" "cmd" ] (_: {
           adapter = {
             name = "ollama";
             model = "ornith";
           };
         })
         // {
-          chat.keymaps = {
-            scroll_chat_down.modes = {
-              n = "<M-J>";
-              i = "<M-J>";
+          chat.adapter = "pi_acp";
+          chat.keymaps = lib.genAttrs [ "scroll_chat_down" "scroll_chat_up" ] (name: {
+            modes = {
+              n = if name == "scroll_chat_down" then "<M-J>" else "<M-K>";
+              i = if name == "scroll_chat_down" then "<M-J>" else "<M-K>";
             };
-            scroll_chat_up.modes = {
-              n = "<M-K>";
-              i = "<M-K>";
-            };
-          };
+          });
           inline.adapter = "pi_acp";
           cli = {
             agent = "pi";
