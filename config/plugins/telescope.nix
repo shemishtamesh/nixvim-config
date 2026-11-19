@@ -10,7 +10,13 @@ in
         enable = true;
         settings.auto_validate = true;
       };
-      ui-select.enable = true;
+      ui-select = {
+        enable = true;
+        settings = {
+          sorting_strategy = "ascending";
+          layout_config.prompt_position = "top";
+        };
+      };
     };
     settings.defaults.layout_config.horizontal.width = 0.9;
   };
