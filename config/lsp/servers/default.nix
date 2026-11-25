@@ -8,6 +8,7 @@
     ./rust.nix
     ./typescript.nix
     ./typst.nix
+    ./yarn-spinner.nix
   ];
   lsp = {
     inlayHints.enable = true;
