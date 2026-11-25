@@ -4,6 +4,7 @@
     ./telescope.nix
     ./undotree.nix
     ./treesitter.nix
+    ./yarn-spinner.nix
     ./comment.nix
     ./minuet.nix
     ./zen-mode.nix
