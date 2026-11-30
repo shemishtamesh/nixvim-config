@@ -8,7 +8,7 @@
         owner = "gregorias";
         repo = "coerce.nvim";
         rev = "main";
-        sha256 = "sha256-FcLTf48sk6i1dZjS6kRsUXM8oP43Y1Ch8L83BqYERxE=";
+        sha256 = "sha256-aSHhtLZXbUProoerxcyWpSvEvuiHRyS6CPTXihm35TM=";
       };
     })
     (vimUtils.buildVimPlugin {
