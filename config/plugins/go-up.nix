@@ -14,6 +14,11 @@
     })
   ];
 
-  extraConfigLua = # lua
-    "require('go-up').setup()";
+  extraConfigLua = ''
+    require('go-up').setup({
+        respectSplitkeep = true,
+        respectScrolloff = true,
+        respectSmoothscroll = true,
+    })
+  '';
 }
