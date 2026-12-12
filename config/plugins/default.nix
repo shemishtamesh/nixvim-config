@@ -32,6 +32,7 @@
     ./baleia.nix
     ./diffs.nix
     ./diffview.nix
+    ./go-up.nix
     ./silverbullet
     ./smartcolumn.nix
     ./tiny-code-action.nix
