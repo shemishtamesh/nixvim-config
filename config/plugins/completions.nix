@@ -33,11 +33,7 @@ in
       "?" = search_options;
       ":" = command_options;
     };
-    filetype = {
-      "sql" = {
-        name = "vim-dadbod-completion";
-      };
-    };
+    filetype.sql.sources = [ { name = "vim-dadbod-completion"; } ];
     settings = {
       mapping = {
         "<C-c>" = "cmp.mapping.complete()";

@@ -1,7 +1,14 @@
 { pkgs, ... }:
 {
-  extraPlugins = with pkgs.vimPlugins; [ vim-tpipeline ];
+  extraPlugins = [ pkgs.vimPlugins.vim-tpipeline ];
   extraConfigLua = ''
+    vim.api.nvim_create_autocmd("VimEnter", {
+      once = true,
+      callback = function()
+        vim.g.tpipeline_fillchar = "`"
+      end,
+    })
+
     if vim.env.TMUX then
       vim.api.nvim_create_autocmd({ "FocusGained", "ColorScheme", "VimResized" }, {
         callback = function()

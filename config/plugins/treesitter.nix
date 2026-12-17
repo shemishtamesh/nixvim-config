@@ -28,16 +28,7 @@
       enable = false;
       settings.max_lines = 2;
     };
-    treesitter-textobjects = {
-      enable = true;
-      settings = {
-        lookahead = true;
-        select = {
-          enable = true;
-          lookahead = true;
-        };
-      };
-    };
+    treesitter-textobjects.enable = true;
   };
   keymaps =
     let
@@ -52,15 +43,15 @@
         };
         o = {
           query = "@loop";
-          queryGroup = "locals";
+          queryGroup = "textobjects";
         };
         i = {
           query = "@conditional";
-          queryGroup = "locals";
+          queryGroup = "textobjects";
         };
         k = {
           query = "@block";
-          queryGroup = "locals";
+          queryGroup = "textobjects";
         };
         s = {
           query = "@scope";
@@ -68,7 +59,7 @@
         };
         "=" = {
           query = "@assignment";
-          queryGroup = "locals";
+          queryGroup = "textobjects";
         };
         r = {
           query = "@parameter";
@@ -173,6 +164,13 @@
       ) objKeys;
     in
     selectKeymaps ++ moveKeymaps ++ swapKeymaps;
+  # TODO: Use plugins.treesitter-textobjects.settings once Nixvim fixes
+  # https://github.com/nix-community/nixvim/issues/4449
+  extraConfigLua = ''
+    require("nvim-treesitter-textobjects").setup({
+      select = { lookahead = true },
+    })
+  '';
   extraPackages = with pkgs; [
     gcc
     nodejs

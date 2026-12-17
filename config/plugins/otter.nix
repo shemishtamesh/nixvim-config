@@ -45,16 +45,15 @@
 
     vim.diagnostic.setqflist = function(opts)
       opts = opts or {}
-      local bufnr = opts.bufnr
-
-      if not bufnr then
-        local all_diagnostics = filter_diagnostics(vim.diagnostic.get())
-        opts.bufnr = nil
-        opts.diagnostics = all_diagnostics
-      elseif is_otter_buffer(bufnr) then
-        return
+      -- Neovim 0.13 reads the diagnostic store directly here, bypassing get().
+      -- Its supported formatter can exclude entries by returning nil.
+      opts = vim.tbl_extend("force", {}, opts)
+      local format = opts.format
+      opts.format = function(diagnostic)
+        if is_otter_buffer(diagnostic.bufnr) then return nil end
+        if format then return format(diagnostic) end
+        return diagnostic.message
       end
-
       original_setqflist(opts)
     end
 
