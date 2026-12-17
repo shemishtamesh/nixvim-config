@@ -8,7 +8,7 @@
         owner = "barrettruth";
         repo = "diffs.nvim";
         rev = "main";
-        sha256 = "sha256-t8JbfjOO3BIj7l387m1Vrz+4FctPUH6llqjHIsulNTc=";
+        sha256 = "sha256-yOobysBrM8ke9az4edPyVrbSHNySFdKq/9FPym1Oh5w=";
       };
     })
   ];
