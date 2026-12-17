@@ -13,6 +13,16 @@
     })
   ];
   extraConfigLua = /* lua */ ''
+    vim.filetype.add({
+      extension = {
+        ipynb = function(_, bufnr)
+          if bufnr == -1 then
+            return "python"
+          end
+        end,
+      },
+    })
+
     vim.g.diffs = {
       integrations = {
         neogit = true,
