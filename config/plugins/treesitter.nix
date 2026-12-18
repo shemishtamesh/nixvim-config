@@ -37,7 +37,7 @@
           query = "@function";
           queryGroup = "textobjects";
         };
-        c = {
+        e = {
           query = "@class";
           queryGroup = "textobjects";
         };
