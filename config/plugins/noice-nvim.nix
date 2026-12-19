@@ -4,6 +4,7 @@
     noice = {
       enable = true;
       settings = {
+        lsp.override."vim.lsp.util.stylize_markdown" = true;
         messages.view_search = "mini";
         cmdline.view = "hover_pill";
         views = {
