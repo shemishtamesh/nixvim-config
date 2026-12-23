@@ -4,6 +4,7 @@
     neogit = {
       enable = true;
       settings = {
+        kind = "replace";
         integrations = {
           telescope = config.plugins.telescope.enable;
           diffview = config.plugins.diffview.enable;
