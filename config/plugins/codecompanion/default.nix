@@ -22,31 +22,31 @@
           };
         })
         // {
-          chat.adapter = "pi_acp";
+          chat.adapter = "omp";
           chat.keymaps = lib.genAttrs [ "scroll_chat_down" "scroll_chat_up" ] (name: {
             modes = {
               n = if name == "scroll_chat_down" then "<M-J>" else "<M-K>";
               i = if name == "scroll_chat_down" then "<M-J>" else "<M-K>";
             };
           });
-          inline.adapter = "pi_acp";
+          inline.adapter = "omp";
           cli = {
-            agent = "pi";
-            agents.pi.cmd = "pi";
+            agent = "omp";
+            agents.omp.cmd = "omp";
             opts.reload = true;
           };
         };
       adapters.acp = {
         opts.show_presets = false;
-        pi_acp.__raw = ''
+        omp.__raw = ''
           function()
             return require("codecompanion.adapters.acp").extend({
-              name = "pi_acp",
-              formatted_name = "Pi",
+              name = "omp",
+              formatted_name = "OMP",
               type = "acp",
               roles = { llm = "assistant", user = "user" },
               commands = {
-                default = { "pi-acp" },
+                default = { "omp", "acp" },
               },
               defaults = { mcpServers = {}, timeout = 20000 },
               parameters = {
