@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
+let
+  pkgs-stable = inputs.pkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   plugins.jupytext = {
     enable = true;
@@ -7,7 +10,7 @@
       style = "percent";
     };
   };
-  extraPackages = with pkgs; [ python3Packages.jupytext ];
+  dependencies.jupytext.package = pkgs-stable.python3Packages.jupytext;
 
   extraConfigLua = /* lua */ ''
     require("jupytext.utils").get_jupytext_file = function(filename, extension)

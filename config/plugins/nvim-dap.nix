@@ -1,11 +1,17 @@
-{ config, lib, utils, pkgs, ... }:
+{ config, lib, utils, pkgs, inputs, ... }:
+let
+  pkgs-stable = inputs.pkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   plugins = {
     dap.enable = true;
     dap-ui.enable = true;
     dap-virtual-text.enable = true;
 
-    dap-python.enable = true;
+    dap-python = {
+      enable = true;
+      adapterPythonPath = lib.getExe (pkgs-stable.python3.withPackages (ps: [ ps.debugpy ]));
+    };
     dap-go.enable = true;
   };
   keymaps = [
@@ -44,7 +50,5 @@
       require('dapui').close()
     end
   '';
-  extraPackages = with pkgs; [
-    lldb
-  ];
+  extraPackages = [ pkgs-stable.lldb ];
 }

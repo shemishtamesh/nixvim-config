@@ -1,7 +1,11 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
+let
+  pkgs-stable = inputs.pkgs-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   plugins.rustaceanvim = {
     enable = true;
+    package = pkgs-stable.vimPlugins.rustaceanvim;
     settings.dap.configuration = {
       name = "Rust debug client";
       type = "lldb";

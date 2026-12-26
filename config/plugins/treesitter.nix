@@ -28,7 +28,10 @@
       enable = false;
       settings.max_lines = 2;
     };
-    treesitter-textobjects.enable = true;
+    treesitter-textobjects = {
+      enable = true;
+      settings.select.lookahead = true;
+    };
   };
   keymaps =
     let
@@ -164,13 +167,6 @@
       ) objKeys;
     in
     selectKeymaps ++ moveKeymaps ++ swapKeymaps;
-  # TODO: Use plugins.treesitter-textobjects.settings once Nixvim fixes
-  # https://github.com/nix-community/nixvim/issues/4449
-  extraConfigLua = ''
-    require("nvim-treesitter-textobjects").setup({
-      select = { lookahead = true },
-    })
-  '';
   extraPackages = with pkgs; [
     gcc
     nodejs
